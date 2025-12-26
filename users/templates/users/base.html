@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <link rel="stylesheet" href="{% static 'users/style.css' %}">
+        <link rel="stylesheet" href="{% static 'users/style1.css' %}">
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+        <title></title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    </head>
+    <body>
+        <nav class="shadow-lg">
+            <section class="px-4 mx-auto">
+                <div class="flex justify-between">
+                    <div>
+                        <a href="" class="flex">
+                            <img class="h-8 mr-2" src="{% static 'users/images/social.png' %}" alt="">
+                            <span class="font-semibold text-lg text-gray-500">Photo App</span>
+                        </a>
+                    </div>
+                    <div class="space-x-1">
+                        {% if request.user.is_authenticated %}
+                            <a class="py-4 px-2 text-gray-500 font-semibold" href="{% url 'logout' %}">Logout</a>
+                        {% else %}
+                            <a class="py-4 px-2 text-gray-500 font-semibold" href="{% url 'login' %}">Login</a>
+                        {% endif %}
+                        <a class="py-4 px-2 text-gray-500 font-semibold" href="">Link 1</a>
+                    </div>
+                </div>
+            </section>
+        </nav>
+        
+            <!-- <a href="">Logout</a>
+        
+            <a href="">Login</a> -->
+        
+        {% block body %}
+        {% endblock %}
+    </body>
+</html>

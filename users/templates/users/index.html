@@ -1,0 +1,36 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% block body %}
+    <div class="flex justify-center mt-5 p-10">
+        <h2 class="text-3xl font-normal mb-2 text-gray-500">My Posts</h2>
+    </div>
+    <div class="grid mx-60 p-10 grid-cols-1">
+        {% for post in posts %}
+            <a href="" class="">
+                
+                <div class="rounded overflow-hidden w-[470px] h-[470px] bg-white shadow-lg">
+                <div class="user-container flex mx-5 my-5">
+                <img class="h-20 w-20 rounded-full" src="{{ profile.photo.url }}" alt="">
+                <div class="mt-7 mx-2 my-2 font-bold"><span class="text-indigo-500">{{ post.user }}</span></div>
+                </div>
+                    <img src="{{ post.image.url }}" alt="">
+                </div>
+                <article class="px-6 py-4">
+                    <section class="icon-container flex gap-3">
+                        <img class="w-5 h-5" src="{% static 'users/images/like.png' %}" alt="">
+                        <img class="w-5 h-5" src="{% static 'users/images/comment.png' %}" alt="">
+                        <img class="w-5 h-5" src="{% static 'users/images/share.png' %}" alt="">
+                    </section>
+                </article>
+                <article class="px-6 py-4">
+                    <div class="font-bold text-xl">{{ post.title }}</div>
+                    <div class="text-gray-700 text-base">{{ post.caption }}</div>
+                </article>
+            </a>
+        {% endfor %}
+    </div>
+{% endblock %}
+
+{{ post.title }}<br>
+{{ post.user }}<br>
+<img src="" alt=""><br>
